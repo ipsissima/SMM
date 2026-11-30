@@ -204,7 +204,7 @@ class DiscreteTangent:
             J[np.ix_(rows,cols)]=dr[colors][:,rows].T
         return J
 
-    def tangent(self,tape,w,ix,validate=True):
+    def tangent(self,tape,w,ix,validate=True,curvature=False):
         t,alpha,c,phi,ss=[tape[k] for k in ("t","alpha","c","phi","ss")]
         X=self.pack(alpha,c,phi)
         assert X.shape==(len(t),self.d)
@@ -213,10 +213,29 @@ class DiscreteTangent:
         K=np.zeros((len(t),self.n,12))
         V=np.zeros_like(K)
         wp=w[None]+1j*H*np.diag(self.span)
+        if curvature:
+            # Directional second implicit derivatives for all diagonal and
+            # pairwise-sum directions. Mixed entries follow by polarization.
+            # The complex-step second derivative is checked at two scales;
+            # it is a numerical curvature estimate, not an interval proof.
+            pairs=[(i,j) for i in range(12) for j in range(i+1,12)]
+            eye=np.eye(12)
+            dirs=np.vstack([eye,np.array([eye[i]+eye[j] for i,j in pairs])])
+            nd=len(dirs)
+            hs=(2e-3,1e-3)
+            U=np.zeros((2,self.d,nd))
+            Z=np.zeros((2,nd,6,self.n))
+            K2=np.zeros((2,len(t),self.n,nd))
+            V2=np.zeros_like(K2)
+            dw=dirs*self.span[None]
+            max_second_linear_error=0.
         audit_steps=set([1,len(t)//5,len(t)//2,len(t)-1])
         rng=np.random.default_rng(3021+self.source)
         for k in range(1,len(t)):
             x,prev,old,t0=X[k],X[k-1],ss[k-1],float(t[k])
+            if curvature:
+                Sprev=S.copy()
+                Qprev=Q.copy()
             J=self.jac_current(x,prev,old,w,t0)
             B=np.imag(self.residual(x[None],prev[None]+1j*H*S.T,old[None]+1j*H*Q,wp,t0))/H
             # Equilibrate the implicit solve; report a componentwise backward error.
@@ -231,6 +250,27 @@ class DiscreteTangent:
             self.max_linear_backward_error=max(self.max_linear_backward_error,err)
             assert np.isfinite(S).all() and err<1e-7,("implicit tangent solve",k,err)
             Q=np.imag(self.gating(x[None]+1j*H*S.T,old[None]+1j*H*Q))/H
+            if curvature:
+                ydir=dirs@S.T
+                pdir=dirs@Sprev.T
+                qdir=np.einsum('ij,jkn->ikn',dirs,Qprev)
+                # Evaluate the base with the same complex arithmetic as the
+                # displaced residual, to suppress real/complex rounding bias.
+                base=self.residual(x[None].astype(complex),prev[None].astype(complex),old[None].astype(complex),w[None].astype(complex),t0).real
+                gbase=self.gating(x[None].astype(complex),old[None].astype(complex)).real
+                for l,hh in enumerate(hs):
+                    Rcomplex=self.residual(x[None]+1j*hh*ydir,prev[None]+1j*hh*pdir,old[None]+1j*hh*qdir,w[None]+1j*hh*dw,t0)
+                    d2R=2*(base-Rcomplex.real)/hh**2
+                    prevlin=np.imag(self.residual(x[None],prev[None]+1j*H*U[l].T,old[None]+1j*H*Z[l],w[None],t0))/H
+                    rhs=(d2R+prevlin).T
+                    U[l]=cs[:,None]*lu.solve(-rs[:,None]*rhs)
+                    e2=float(np.max(abs(J@U[l]+rhs)/np.maximum(abs(J)@abs(U[l])+abs(rhs),1e-20)))
+                    max_second_linear_error=max(max_second_linear_error,e2)
+                    assert np.isfinite(U[l]).all() and e2<1e-7,("second tangent solve",k,e2)
+                    g2=2*(gbase-self.gating(x[None]+1j*hh*ydir,old[None]+1j*hh*qdir).real)/hh**2
+                    Z[l]=g2+np.imag(self.gating(x[None]+1j*H*U[l].T,old[None]+1j*H*Z[l]))/H
+                    K2[l,k]=U[l,self.ci[0,1,2]]
+                    V2[l,k]=U[l,self.pi[0,0]]-U[l,self.pi[0,2]]
             K[k]=S[self.ci[0,1,2]]
             V[k]=S[self.pi[0,0]]-S[self.pi[0,2]]
             vd=phi[k,1,0]-phi[k,1,2]
@@ -257,4 +297,9 @@ class DiscreteTangent:
         assert np.min(self.kink_margin)>1e-8,("nonsmooth gating threshold proximity",self.kink_margin)
         J=np.concatenate([K[ix].reshape(-1,12)/.001,V[ix].reshape(-1,12)/.01],axis=0)
         audit=dict(max_residual_difference=self.max_residual_difference,max_linear_backward_error=self.max_linear_backward_error,max_coloring_error=self.max_coloring_error,kink_margin=self.kink_margin.tolist())
+        if curvature:
+            J2=np.concatenate([K2[:,ix].reshape(2,-1,nd)/.001,V2[:,ix].reshape(2,-1,nd)/.01],axis=1)
+            audit["max_second_linear_backward_error"]=max_second_linear_error
+            audit["second_complex_steps"]=list(hs)
+            return J,audit,J2
         return J,audit
