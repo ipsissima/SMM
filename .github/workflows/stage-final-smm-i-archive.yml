@@ -1,0 +1,118 @@
+name: Stage remaining SMM-I archival records for deposition
+on:
+  push:
+    branches: [research/smm-i-tangent-20261130]
+    paths: [.github/workflows/stage-final-smm-i-archive.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: smm-reproducibility-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_ID: '459804133'
+      RELEASE_TAG: 'smm-data-staging-45880525262'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preserve remaining trajectories, original records and exact drivers
+        run: |
+          set -euo pipefail
+          mkdir -p archive records raw drivers
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" > records/release_before.json
+          python - <<'PY'
+          import json
+          d=json.load(open("records/release_before.json"))
+          assert d["draft"] is True and d["tag_name"]=="smm-data-staging-45880525262"
+          PY
+          # Include the cancelled/budget-limited or failed attempts as provenance
+          # records; do not promote them to successful numerical results.
+          for run in 45874768150 45881427345 45903481934 45904183278 45911020508 45887612403 45885207597 45972588944 46037902298 46337901995 46338369764 46342826627; do
+            dir="raw/$run"
+            mkdir -p "$dir"
+            gh api "repos/$GH_REPO/actions/runs/$run" > "$dir/workflow_run.json"
+            gh api "repos/$GH_REPO/actions/runs/$run/jobs?per_page=100" > "$dir/jobs.json"
+            gh api "repos/$GH_REPO/actions/runs/$run/artifacts?per_page=100" > "$dir/artifact_manifest.json"
+            python - "$run" <<'PY'
+          import json,sys,pathlib
+          p=pathlib.Path("raw")/sys.argv[1]
+          r=json.loads((p/"workflow_run.json").read_text())
+          a=json.loads((p/"artifact_manifest.json").read_text())
+          assert r["status"]=="completed"
+          assert a["total_count"]==len(a["artifacts"])
+          assert all(not x["expired"] for x in a["artifacts"])
+          expected={45972588944:16,46037902298:4,46342826627:4}.get(int(sys.argv[1]))
+          if expected is not None:
+              assert r["conclusion"]=="success" and a["total_count"]==expected
+          PY
+            n="$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["total_count"])' "$dir/artifact_manifest.json")"
+            if [ "$n" -gt 0 ]; then
+              gh run download "$run" --repo "$GH_REPO" --dir "$dir"
+            fi
+            # Full historical logs may be unavailable for cancelled jobs.
+            # Preserve the API status and exit code rather than silently
+            # inventing any missing trace.
+            if ! gh run view "$run" --repo "$GH_REPO" --log > "$dir/workflow.log" 2>"$dir/log_retrieval_stderr.txt"; then
+              echo "Workflow logs not retrievable in full" > "$dir/LOG_RETRIEVAL_LIMITATION.txt"
+            fi
+            sha="$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["head_sha"])' "$dir/workflow_run.json")"
+            if ! git cat-file -e "$sha^{commit}" 2>/dev/null; then git fetch --no-tags origin "$sha"; fi
+            dirs=()
+            for path in .github/workflows validation/graph_extensions reproducibility LICENSE; do
+              if git cat-file -e "$sha:$path" 2>/dev/null; then dirs+=("$path"); fi
+            done
+            git archive --format=tar.gz --prefix="SMM-$sha/" -o "$dir/driver_snapshot.tar.gz" "$sha" -- "${dirs[@]}"
+            python - "$dir" <<'PY'
+          import json,sys,pathlib,hashlib
+          p=pathlib.Path(sys.argv[1]); a=json.loads((p/"artifact_manifest.json").read_text())
+          for j in a["artifacts"]:
+              assert (p/j["name"]).is_dir() or (len(a["artifacts"])==1 and any(f.is_file() for f in p.iterdir()))
+          files=[f for f in sorted(p.rglob("*")) if f.is_file()]
+          (p/"SHA256SUMS").write_text("".join(f"{hashlib.file_digest(f.open('rb'),'sha256').hexdigest()}  {f.relative_to(p)}\n" for f in files))
+          PY
+            tar -czf "archive/SMM_run_${run}.tar.gz" -C raw "$run"
+            tar -tzf "archive/SMM_run_${run}.tar.gz" >/dev/null
+            rm -rf "$dir"
+          done
+          git archive --format=tar.gz --prefix=SMM-I-numerical-code/ -o archive/SMM_I_numerical_code_0790a96b.tar.gz 0790a96bf5a876d500de0d47af669c1d06159a0a -- .github/workflows validation reproducibility docs LICENSE
+          (cd archive && sha256sum * > SHA256SUMS_final_runs)
+      - name: Append checksum-verified archives to the private draft release
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" > records/release_current.json
+          python - <<'PY'
+          import json,pathlib
+          r=json.load(open("records/release_current.json"))
+          assert r["draft"] is True
+          existing={a["name"] for a in r["assets"]}
+          new={p.name for p in pathlib.Path("archive").iterdir()}
+          assert not existing&new, existing&new
+          PY
+          gh release upload "$RELEASE_TAG" archive/* --repo "$GH_REPO"
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID" > records/release_after.json
+          python - <<'PY'
+          import json,pathlib
+          r=json.load(open("records/release_after.json"))
+          assert r["draft"]
+          got={a["name"]:a["size"] for a in r["assets"]}
+          for p in pathlib.Path("archive").iterdir():
+              assert got[p.name]==p.stat().st_size
+          print("SMM_I_STAGING_RESULT",json.dumps({"id":r["id"],"url":r["html_url"],"assets":len(got),"bytes":sum(got.values())}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SMM_I_FINAL_ARCHIVE_STAGING_RECORDS
+          path: records/
+          retention-days: 90
