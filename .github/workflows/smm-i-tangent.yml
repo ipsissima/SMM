@@ -1,0 +1,86 @@
+name: SMM-I exact discrete tangent and curvature gate
+on:
+  push:
+    branches: [research/smm-i-tangent-20261130]
+    paths: [.github/workflows/smm-i-tangent.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tangent:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: native_four, mu: '1.0', kind: four}
+          - {case: native_all, mu: '1.0', kind: all}
+          - {case: reduced_four, mu: '0.17988168474408803', kind: four}
+          - {case: reduced_all, mu: '0.17988168474408803', kind: all}
+    env:
+      CASE: ${{ matrix.case }}
+      MU: ${{ matrix.mu }}
+      KIND: ${{ matrix.kind }}
+      PYTHONPATH: ${{ github.workspace }}/validation/graph_extensions
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install exact pinned solver
+        run: |
+          git clone -q https://github.com/martejulie/electrodiffusive-network-model.git external-ednm
+          git -C external-ednm checkout -q 826c211c70d9027a4acb02202ca91a60de79a15d
+          test "$(git -C external-ednm rev-parse HEAD)" = 826c211c70d9027a4acb02202ca91a60de79a15d
+          python -m pip install 'numpy==1.26.4' 'scipy==1.12.0' 'numba==0.59.1'
+          python -m pip install -e external-ednm
+          python -c 'from ednm.aot_residual import residual; from ednm.aot_jacobian import jacobian'
+      - name: Apply identical neutral KCl protocol and graph correction
+        run: |
+          python validation/graph_extensions/patch_source_solver.py external-ednm
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('external-ednm/src/ednm/solver.py')
+          s=p.read_text()
+          old='dt = 5e-5                # time step'
+          assert s.count(old)==1
+          s=s.replace(old,'dt = 0.001                # initial fitting resolution')
+          old='        rsd = norm(Res, np.inf)'
+          assert s.count(old)==1
+          s=s.replace(old,
+              '        source_rate = stimulus_protocol.get("kcl_rate_tissue", 0.0)\n'
+              '        if round(0.08/dt) <= round(t/dt) < round(0.28/dt):\n'
+              '            i = stimulus_protocol.get("kcl_site", 0)\n'
+              '            for ion in (1, 2):\n'
+              '                Res[int(jc_s[ion][2] + N_unknowns_unit*i)] += dt*source_rate/model.gamma_m\n'+old)
+          p.write_text(s)
+          # Avoid printing multi-megabyte logs for every optimization call;
+          # preserve convergence check in the actual Newton loop.
+          old='    alpha = [alpha_s[0:-1], alpha_d[0:-1]]'
+          assert s.count(old)==1
+          s=s.replace(old,'    if rsd >= tol and N_iter >= itermax: raise RuntimeError("Unconverged Newton step")\n'+old)
+          p.write_text(s)
+          PY
+      - name: Validate and refine the four original fits using implicit sensitivities
+        run: |
+          python -m py_compile validation/graph_extensions/smm_i_discrete_tangent.py validation/graph_extensions/smm_i_tangent_fit.py
+          python validation/graph_extensions/smm_i_tangent_fit.py
+      - name: Preserve checkpoints, diagnostics, and exact provenance
+        if: always()
+        run: |
+          mkdir -p output
+          git -C external-ednm diff -- src/ednm/solver.py > output/source.diff
+          git -C external-ednm rev-parse HEAD > output/pinned_source_commit.txt
+          git rev-parse HEAD > output/driver_commit.txt
+          python -m pip freeze > output/versions.txt
+          cp validation/graph_extensions/smm_i_discrete_tangent.py validation/graph_extensions/smm_i_tangent_fit.py output/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SMM_I_TANGENT_${{ matrix.case }}
+          path: output/
+          retention-days: 90
