@@ -85,7 +85,18 @@ jobs:
             tar -tzf "archive/SMM_run_${run}.tar.gz" >/dev/null
             rm -rf "$dir"
           done
-          git archive --format=tar.gz --prefix=SMM-I-numerical-code/ -o archive/SMM_I_numerical_code_0790a96b.tar.gz 0790a96bf5a876d500de0d47af669c1d06159a0a -- .github/workflows validation reproducibility docs LICENSE
+          # The manuscript-results branch and tangent branch diverged.
+          # Preserve both immutable source trees; only archive paths present
+          # in the corresponding commit.
+          for sha in 0790a96bf5a876d500de0d47af669c1d06159a0a 74a6ebbc1cddce9774335d40cdf21cd644f91b18; do
+            if ! git cat-file -e "$sha^{commit}" 2>/dev/null; then git fetch --no-tags origin "$sha"; fi
+            dirs=()
+            for path in .github/workflows validation reproducibility docs LICENSE paper; do
+              if git cat-file -e "$sha:$path" 2>/dev/null; then dirs+=("$path"); fi
+            done
+            test "${#dirs[@]}" -gt 0
+            git archive --format=tar.gz --prefix="SMM-$sha/" -o "archive/SMM_I_numerical_code_${sha:0:8}.tar.gz" "$sha" -- "${dirs[@]}"
+          done
           (cd archive && sha256sum * > SHA256SUMS_final_runs)
       - name: Append checksum-verified archives to the private draft release
         run: |
