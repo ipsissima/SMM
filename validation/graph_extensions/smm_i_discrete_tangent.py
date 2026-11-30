@@ -284,10 +284,32 @@ class DiscreteTangent:
             Jr=rs[:,None]*J
             cs=1/np.maximum(np.max(abs(Jr),axis=0),1e-300)
             lu=splu(csc_matrix(Jr*cs[None]))
-            S=cs[:,None]*lu.solve(-rs[:,None]*B.T)
-            lin=J@S+B.T
-            den=abs(J)@abs(S)+abs(B.T)
-            err=float(np.max(abs(lin)/np.maximum(den,1e-20)))
+            # Iterative refinement uses the same equilibrated factorization,
+            # but evaluates the residual in extended precision. Retain the
+            # original componentwise backward-error gate, including its floor.
+            # No change to the forward equations or stationarity criterion.
+            def refined_solve(rhs):
+                Y=cs[:,None]*lu.solve(-rs[:,None]*rhs)
+                def assess(Y):
+                    lin=J@Y+rhs
+                    den=abs(J)@abs(Y)+abs(rhs)
+                    return float(np.max(abs(lin)/np.maximum(den,1e-20)))
+                err=assess(Y)
+                if err<=1e-8:return Y,err
+                JL=J.astype(np.longdouble)
+                RL=rhs.astype(np.longdouble)
+                best=Y.copy();best_err=err
+                for iteration in range(8):
+                    residual=JL@Y.astype(np.longdouble)+RL
+                    delta=cs[:,None]*lu.solve(-rs[:,None]*np.asarray(residual,dtype=float))
+                    if not np.isfinite(delta).all():break
+                    Y=Y+delta
+                    e=assess(Y)
+                    if e<best_err:
+                        best=Y.copy();best_err=e
+                    if best_err<=1e-8:break
+                return best,best_err
+            S,err=refined_solve(B.T)
             self.max_linear_backward_error=max(self.max_linear_backward_error,err)
             assert np.isfinite(S).all() and err<1e-7,("implicit tangent solve",k,err)
             Q=np.imag(self.gating(x[None]+1j*H*S.T,old[None]+1j*H*Q))/H
@@ -304,8 +326,7 @@ class DiscreteTangent:
                     d2R=2*(base-Rcomplex.real)/hh**2
                     prevlin=np.imag(self.residual(x[None],prev[None]+1j*H*U[l].T,old[None]+1j*H*Z[l],w[None],t0))/H
                     rhs=(d2R+prevlin).T
-                    U[l]=cs[:,None]*lu.solve(-rs[:,None]*rhs)
-                    e2=float(np.max(abs(J@U[l]+rhs)/np.maximum(abs(J)@abs(U[l])+abs(rhs),1e-20)))
+                    U[l],e2=refined_solve(rhs)
                     max_second_linear_error=max(max_second_linear_error,e2)
                     assert np.isfinite(U[l]).all() and e2<1e-7,("second tangent solve",k,e2)
                     g2=2*(gbase-self.gating(x[None]+1j*hh*ydir,old[None]+1j*hh*qdir).real)/hh**2
