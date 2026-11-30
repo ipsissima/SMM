@@ -1,4 +1,4 @@
-name: SMM-I binary-validated discrete tangent and curvature gate
+name: SMM-I refined discrete tangent and curvature gate
 on:
   push:
     branches: [research/smm-i-tangent-20261130]
