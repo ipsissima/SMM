@@ -61,6 +61,7 @@ class DiscreteTangent:
         self.max_linear_backward_error = 0.
         self.max_coloring_error = 0.
         self.kink_margin = np.full(3,np.inf)
+        self.aliases=((True,True,True),(False,False,False))
 
     def pack(self,a,c,p):
         out = np.zeros(a.shape[:-3]+(self.d,), dtype=np.result_type(a,c,p))
@@ -141,7 +142,7 @@ class DiscreteTangent:
         flux=f[None,:,:,None]*(c[:,0]-c[:,1]-z[None,:,None,None]/(2*m.psi)*(c[:,0]+c[:,1])*(p[:,1,None]-p[:,0,None]))
         fl=dt*ap[:,0,None]*flux/(m.dxl*m.gamma_m)
         rc[:,0]-=fl;rc[:,1]+=fl
-        mem=np.stack([self.membrane(c[:,0],p[:,0],cp[:,0],pp[:,0],ap[:,0],gates,0),self.membrane(c[:,1],p[:,1],c[:,1],p[:,1],a[:,1],gates,1)],axis=1)
+        mem=np.stack([self.membrane(c[:,l],p[:,l],(cp if self.aliases[l][0] else c)[:,l],(pp if self.aliases[l][1] else p)[:,l],(ap if self.aliases[l][2] else a)[:,l],gates,l) for l in (0,1)],axis=1)
         rc[:,:,:,:2]-=dt*mem
         rc[:,:,:,2]+=dt*mem.sum(axis=3)
         for dom in (1,2):
@@ -197,6 +198,45 @@ class DiscreteTangent:
             R[self.ci[0,1:3,2,self.source]]+=self.dt*self.rate/m.gamma_m
         return R
 
+    def validate_binary_conventions(self,X,ss,t,w):
+        # The source tree ships a precompiled AOT residual. Its precise
+        # lagged-state convention must be determined from that binary rather
+        # than assuming it is identical to the checked-in Python method.
+        # Probe deliberately off-manifold states, with no objective data.
+        import itertools
+        rng=np.random.default_rng(120031+self.source)
+        probes=[]
+        for k in (1,len(t)//5,len(t)//2,len(t)-1):
+            for delta in (0.,1e-4,1e-3):
+                xx=X[k]+delta*rng.normal(size=self.d)*np.maximum(abs(X[k]),1e-3)
+                pp=X[k-1]+delta*rng.normal(size=self.d)*np.maximum(abs(X[k-1]),1e-3)
+                oo=ss[k-1]+delta*rng.normal(size=ss[k-1].shape)*np.maximum(abs(ss[k-1]),1e-3)
+                tt=float(t[k])
+                rr=self.original_residual(xx,pp,oo,w,tt)
+                probes.append((xx,pp,oo,tt,rr))
+        candidates=list(itertools.product((False,True),repeat=3))
+        ranking=[]
+        for a,b in itertools.product(candidates,repeat=2):
+            self.aliases=(a,b)
+            maxerr=0.
+            maxratio=0.
+            perrow=np.zeros(self.stride)
+            for x,prev,old,t0,ref in probes:
+                rr=self.residual(x[None],prev[None],old[None],w[None],t0)[0]
+                er=abs(rr-ref)
+                maxerr=max(maxerr,float(np.max(er)))
+                maxratio=max(maxratio,float(np.max(er/(5e-12+1e-8*abs(ref)))))
+                perrow=np.maximum(perrow,np.max(er.reshape(self.n,self.stride),axis=0))
+            ranking.append((maxratio,maxerr,a,b,perrow.tolist()))
+        ranking.sort(key=lambda a:a[0])
+        import json
+        print("BINARY_CONVENTION_DIAGNOSTIC",json.dumps(dict(source=self.source,top=ranking[:5])),flush=True)
+        ratio,err,a,b,row=ranking[0]
+        assert ratio<=1.,("No reconstruction matches pinned AOT binary; inspect local-row diagnostic",ranking[:3])
+        self.aliases=(a,b)
+        self.max_residual_difference=max(self.max_residual_difference,err)
+        self.binary_convention_diagnostic=dict(aliases=[list(a),list(b)],maximum_error=err,maximum_tolerance_ratio=ratio)
+
     def jac_current(self,x,prev,gates,w,t):
         dr=np.imag(self.residual(x[None]+1j*H*self.seeds,prev[None],gates[None],w[None],t))/H
         J=np.zeros((self.d,self.d))
@@ -208,6 +248,7 @@ class DiscreteTangent:
         t,alpha,c,phi,ss=[tape[k] for k in ("t","alpha","c","phi","ss")]
         X=self.pack(alpha,c,phi)
         assert X.shape==(len(t),self.d)
+        self.validate_binary_conventions(X,ss,t,w)
         S=np.zeros((self.d,12))
         Q=np.zeros((12,6,self.n))
         K=np.zeros((len(t),self.n,12))
@@ -296,7 +337,7 @@ class DiscreteTangent:
                 np.testing.assert_allclose(self.gating(x[None],old[None])[0],ss[k],atol=1e-11,rtol=1e-9)
         assert np.min(self.kink_margin)>1e-8,("nonsmooth gating threshold proximity",self.kink_margin)
         J=np.concatenate([K[ix].reshape(-1,12)/.001,V[ix].reshape(-1,12)/.01],axis=0)
-        audit=dict(max_residual_difference=self.max_residual_difference,max_linear_backward_error=self.max_linear_backward_error,max_coloring_error=self.max_coloring_error,kink_margin=self.kink_margin.tolist())
+        audit=dict(binary_convention=self.binary_convention_diagnostic,max_residual_difference=self.max_residual_difference,max_linear_backward_error=self.max_linear_backward_error,max_coloring_error=self.max_coloring_error,kink_margin=self.kink_margin.tolist())
         if curvature:
             J2=np.concatenate([K2[:,ix].reshape(2,-1,nd)/.001,V2[:,ix].reshape(2,-1,nd)/.01],axis=1)
             audit["max_second_linear_backward_error"]=max_second_linear_error
