@@ -31,7 +31,7 @@ All four final independent-target fits passed the prespecified numerical station
 
 ## Reproduce the archived results
 
-Clone this repository and use the exact release commit recorded in [the provenance manifest](docs/versions.json) and release page. For a lightweight offline check, Python 3.13 is the reference environment:
+Clone this repository and check out the exact software release commit recorded on the [release page](https://github.com/ipsissima/SMM/releases). The [provenance manifest](docs/versions.json) fixes the original numerical source commits. For a lightweight offline check, Python 3.13 is the reference environment:
 
 ```sh
 python -m venv .venv
