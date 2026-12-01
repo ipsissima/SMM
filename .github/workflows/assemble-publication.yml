@@ -1,0 +1,52 @@
+name: Assemble and verify publication numerical archives
+on:
+  push:
+    branches: [release/smm-publication-20261201-verified]
+    paths: [.github/workflows/assemble-publication.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publication-assembly
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/release/smm-publication-20261201-verified'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned offline audit dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Retrieve all 24 original ZIPs by immutable ID and verify SHA-256
+        run: python scripts/import_smm_i.py
+      - name: Independently verify stored numerical results and regenerate tables and figures
+        run: |
+          python scripts/verify_smm_i.py --output smm-i/results --figures smm-i/figures
+          python scripts/test_theory.py
+          python scripts/verify_structure.py --verify-pinned-git
+          python -m compileall -q scripts smm-i/ednm smm-ii/v0.18
+      - name: Commit only audited generated data on the publication branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add smm-i/results/archives smm-i/results/*.csv smm-i/results/numerical_summary.json smm-i/figures/final_discrimination.png smm-i/figures/strength_sweep.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive 24 verified original SMM-I runs and regenerate publication results"
+            git push origin HEAD:refs/heads/release/smm-publication-20261201-verified
+          fi
+          git status --short
+          echo "PUBLICATION_DATA_COMMIT=$(git rev-parse HEAD)"
