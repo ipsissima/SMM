@@ -11,6 +11,8 @@ SMM-II studies the development of astroglial reach, spatial architecture and occ
 
 The original v0.18 revision audit reports 64 synthetic 31³-site primary graphs, 32 held out, and 1,184 graph-age combinations across five designs. The relative focal response is larger at P21 than P11 across all five ensembles and three axial distance classes. This adverse focal-projection result **does not reproduce the conditional early full-operator window**. Input-resistance scaling changes the absolute voltage ordering. The large assay is a frozen electrical projection, not a 29,791-site full multi-ionic EDNM simulation. See [revision audit](v0.18/REVISION_AUDIT_v018.md) and [prospective pilot](v0.18/PILOT_PROTOCOL_v018.md) for actual numerical values, assumptions and limitations.
 
+The [flat compact result table](results/paired_recording_summary.csv) exposes all 90 axial summary rows for inspection. Run `python scripts/verify_smm_ii_compact.py` from repository root to verify the retained compact record and its transcription.
+
 ## Reproduce the retained v0.18 assay
 
 Use a separate Python 3.13 environment with NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8 (the root offline-audit requirements also provide these). Work on a copy or scratch checkout of v0.18 so generated outputs do not overwrite archived records.

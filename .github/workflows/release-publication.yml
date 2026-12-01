@@ -1,0 +1,54 @@
+name: Publish verified research software prerelease
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-publication.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v2026.12.1-rc.1
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - name: Reverify exact data and software before tagging
+        run: |
+          python scripts/check_derived.py
+          python scripts/test_theory.py
+          python scripts/verify_smm_ii_compact.py
+          python scripts/verify_structure.py --verify-pinned-git
+          git diff --exit-code
+      - name: Publish versioned source release, without releasing staged bulk data
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
+            test "$(git rev-list -n1 "$TAG")" = "$GITHUB_SHA"
+            echo "Exact source release already exists"
+          else
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+              echo "Refusing to overwrite an existing version tag"
+              exit 1
+            fi
+            gh release create "$TAG" --repo "$GH_REPO" --target "$GITHUB_SHA" --prerelease --latest=false --title "SMM research companion — 2026.12.1-rc.1" --notes-file RELEASE_NOTES.md
+          fi
+          git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
+          test "$(git rev-list -n1 "$TAG")" = "$GITHUB_SHA"
+          gh release view "$TAG" --repo "$GH_REPO" --json tagName,isDraft,isPrerelease,url,targetCommitish
+          echo "PINNED_RELEASE_COMMIT=$GITHUB_SHA"

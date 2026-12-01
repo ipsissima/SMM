@@ -39,6 +39,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python scripts/verify_smm_i.py
 python scripts/test_theory.py
+python scripts/verify_smm_ii_compact.py
 ```
 
 The check reads the retained original ZIPs, recomputes response discrepancies and checks the final numerical acceptance records. It does **not** rerun the full electrodiffusive solver or independently recreate its raw conservation diagnostics. See [reproduction levels and instructions](docs/REPRODUCE.md) for a full replay and [mathematical definitions](smm-i/MATHEMATICS.md).
