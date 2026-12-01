@@ -1,0 +1,44 @@
+{
+  "title": "The Syncytial Mesh Model: numerical data and reproducibility materials for identifying independent astroglial transport geometry",
+  "upload_type": "dataset",
+  "description": "<p>Numerical data and reproducibility materials for the foundational potassium-mediated Syncytial Mesh Model (SMM-I). The archive supports conditional identification of a separate astroglial transport operator, passive mobility and electrical-length analyses, conservative electrodiffusive simulations, neutral KCl challenges, flexible shared-support rival fits, fixed-tissue observation design, and aggregate-data-informed CA1 screening.</p><p>The decisive seven-site comparison uses four training sources and three withheld sources, with separate all-source fits at native and reduced mobility. Original coverage, intermediate stationarity, and final implicit-tangent/curvature archives are retained, including in-family controls, adverse results, and unsuccessful numerical attempts. All four final fits passed the specified numerical stationarity and positive-curvature checks. These are local numerical results, not global optimality proofs or evidence of independently identified biological transport geometry. The illustrative objective scales are not calibrated experimental noise.</p><p>Includes original numerical trajectories, compact summaries, precise driver and upstream commit identifiers, checksums, and an SMM-I source export from the verified software release v2026.12.1-rc.1. Earlier manuscript and driver snapshots are archival, not the current journal manuscript. The separately authored eLife submission is not included as a published article. The developmental SMM-II and historical EEG studies are outside the dataset's evidential scope.</p><p>No new human or animal observations are claimed. Independently authored software and published physiological inputs retain their original attribution and rights. Original SMM software retains its MIT notice.</p>",
+  "creators": [
+    {
+      "name": "Ballús Santacana, Andreu",
+      "affiliation": "Universitat Autònoma de Barcelona"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng",
+  "access_right": "restricted",
+  "access_conditions": "Draft pending author review of data rights and open-access license. Do not publish until intended visibility and licenses have been confirmed.",
+  "prereserve_doi": true,
+  "keywords": [
+    "astroglia",
+    "electrodiffusion",
+    "potassium buffering",
+    "spatial buffering",
+    "graph Laplacians",
+    "identifiability",
+    "computational neuroscience",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ipsissima/SMM/releases/tag/v2026.12.1-rc.1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/ipsissima/SMM/tree/83db1ffc44e5be98ebfa66ac4b9bc19efc382f6b",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1371/journal.pcbi.1012114",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "SMM-I deposit key: smm-i-83db1ffc-20261201. Source release commit: 83db1ffc44e5be98ebfa66ac4b9bc19efc382f6b. The depositor must review record-level licensing before publication. This draft is not an accepted journal publication."
+}
