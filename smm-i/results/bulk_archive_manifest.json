@@ -1,0 +1,238 @@
+{
+  "repository": "ipsissima/SMM",
+  "release_id": 459804133,
+  "tag": "smm-data-staging-45880525262",
+  "draft": true,
+  "asset_count": 38,
+  "total_bytes": 1463801977,
+  "assets": [
+    {
+      "name": "ca1_aggregate_results.json",
+      "id": 797433049,
+      "size": 54162,
+      "sha256": "d7cceaa2cf228cd4e6d56620aa35e9b1d992163d9cd9dd49b797c65a55339c5f"
+    },
+    {
+      "name": "empirical_topology_results.json",
+      "id": 797307730,
+      "size": 104277,
+      "sha256": "483d57c31359e7971367253756b25f001cab3e5560cd3380120ae3dcae0c2efb"
+    },
+    {
+      "name": "peak_refinement_results.json",
+      "id": 797433092,
+      "size": 149143,
+      "sha256": "7c0bd71f1ccf5541f985c6425b96347ad5562e822167acbfceaeff237f02bdb8"
+    },
+    {
+      "name": "SHA256SUMS",
+      "id": 797307408,
+      "size": 1488,
+      "sha256": "dba981f595f101ccbcad3df61006bb6d8f19ce3249e19abfd5d47ec9cf990146"
+    },
+    {
+      "name": "SHA256SUMS_final_runs",
+      "id": 812512840,
+      "size": 1322,
+      "sha256": "291870b06aa9eca7abecbf12436a27376f0f9dddc6f9b5f8f17f00f1d5a9e411"
+    },
+    {
+      "name": "SHA256SUMS_supplemental",
+      "id": 797433056,
+      "size": 474,
+      "sha256": "82be913fed1ffe7019e8c92c006dfd78b71d170bcef62f20651324b4940108e8"
+    },
+    {
+      "name": "SMM_exact_driver_snapshots.tar.gz",
+      "id": 797433052,
+      "size": 586087,
+      "sha256": "015801d139d91b9bc7e07bf7e0b5b02572dd2a3a9dbdf627bb822cc5fad456bc"
+    },
+    {
+      "name": "SMM_I_numerical_code_0790a96b.tar.gz",
+      "id": 812512841,
+      "size": 75683,
+      "sha256": "d0febd0062b6e15cbec98d4a39d8163954ad069138ad8113c143ca29c0391810"
+    },
+    {
+      "name": "SMM_I_numerical_code_74a6ebbc.tar.gz",
+      "id": 812512842,
+      "size": 1123424,
+      "sha256": "0f479468c7d88c1b1797353c5e3ef0387f9b07575bf9ca380714a9e105c63b60"
+    },
+    {
+      "name": "SMM_manuscript_and_code.tar.gz",
+      "id": 797307409,
+      "size": 925836,
+      "sha256": "e7bff8a896531e7ef03a79e58c32ddf17ec57e1d900e10a24a088dd06bda8fe1"
+    },
+    {
+      "name": "SMM_run_45839123584.tar.gz",
+      "id": 797307407,
+      "size": 4831154,
+      "sha256": "4abb5a272edeb0198ea584b026177be76bd0973efbb0ae4c2828396ef30461eb"
+    },
+    {
+      "name": "SMM_run_45840811721.tar.gz",
+      "id": 797307405,
+      "size": 1909053,
+      "sha256": "92a8ca3d10a7aeb27601e72abbb43687b18cd110f873124a1f0ba912ff339034"
+    },
+    {
+      "name": "SMM_run_45847600616.tar.gz",
+      "id": 797307403,
+      "size": 4030590,
+      "sha256": "e485067eb9af00cc3abacc5797eead4741bdcab867a3c70822a11f68dbd7b81d"
+    },
+    {
+      "name": "SMM_run_45859252351.tar.gz",
+      "id": 797307433,
+      "size": 287252491,
+      "sha256": "93f62042db9d808e3e8db59500d4a9e1ae29d854c1dbd2aa9f20c1ba08c8d3c0"
+    },
+    {
+      "name": "SMM_run_45863596046.tar.gz",
+      "id": 797307445,
+      "size": 36593922,
+      "sha256": "38e9e95493df08b110c4bc375086e43beed7be6b521addd8963a0374f60f8d33"
+    },
+    {
+      "name": "SMM_run_45867493269.tar.gz",
+      "id": 797307450,
+      "size": 79095839,
+      "sha256": "5a53ab4e09c3f7ac7ff145dec236e127f464bf911786d269959cf2a6c1286327"
+    },
+    {
+      "name": "SMM_run_45869133888.tar.gz",
+      "id": 797307447,
+      "size": 107743415,
+      "sha256": "3770468b3aa3aecec040712d1058bf76b7c9de5dfd5467e254b78efc9b26e044"
+    },
+    {
+      "name": "SMM_run_45869212368.tar.gz",
+      "id": 797307458,
+      "size": 125772573,
+      "sha256": "5328d83412d59b61d44d2fe445edd71537d37fae392a788815bcf39978f1dd7b"
+    },
+    {
+      "name": "SMM_run_45870243172.tar.gz",
+      "id": 797307557,
+      "size": 2985976,
+      "sha256": "5c997d664ef53069afb1aacd0fdbb0f80489170556a45bf9d31edffd356da534"
+    },
+    {
+      "name": "SMM_run_45870291419.tar.gz",
+      "id": 797307587,
+      "size": 1268319,
+      "sha256": "2fededa768959ba96e323fc4cac6980e0e45d76443874f04895fd330e3a4ca2f"
+    },
+    {
+      "name": "SMM_run_45870371151.tar.gz",
+      "id": 797307627,
+      "size": 48941221,
+      "sha256": "2e5e20b8f7e0619219c149c2672c2aeba0e8e6ad3b5a05a7667447c9ca1e17d2"
+    },
+    {
+      "name": "SMM_run_45872886590.tar.gz",
+      "id": 797433051,
+      "size": 27423761,
+      "sha256": "d7696d3d6b0aa3861e3e12503ca7dd3950fb6b4c3c34d4e38c1eb6030540ce1d"
+    },
+    {
+      "name": "SMM_run_45874526639.tar.gz",
+      "id": 797307633,
+      "size": 232606030,
+      "sha256": "ef23e566bf6f97ba8b6a7e0631cd152b21680d74203224a33782c3ccff162df7"
+    },
+    {
+      "name": "SMM_run_45874607462.tar.gz",
+      "id": 797307686,
+      "size": 7226,
+      "sha256": "9eaee18cd9b3f5125c8d62ded2466550c870f675d06885d6766e9fb4f5b00398"
+    },
+    {
+      "name": "SMM_run_45874768150.tar.gz",
+      "id": 812512843,
+      "size": 612848,
+      "sha256": "070f15545287957ca250c7fa47f9b8e0b14ef99dc233b4808fe1f010a40e79cc"
+    },
+    {
+      "name": "SMM_run_45881427345.tar.gz",
+      "id": 812512838,
+      "size": 2028323,
+      "sha256": "98156080903c8a7aa06cce25c34ad5baf4baa572301cc73852113a40569feff9"
+    },
+    {
+      "name": "SMM_run_45881475451.tar.gz",
+      "id": 797433047,
+      "size": 350918471,
+      "sha256": "591ff75a634261015ea71ae35961f608841edc0cca194a95d4df266916b79392"
+    },
+    {
+      "name": "SMM_run_45885207597.tar.gz",
+      "id": 812512872,
+      "size": 1106280,
+      "sha256": "456c0688d0be92170049855326823930988ce13ecb0a12760108e96aa36e2b76"
+    },
+    {
+      "name": "SMM_run_45887612403.tar.gz",
+      "id": 812512878,
+      "size": 103008903,
+      "sha256": "cf707e184b0ca22b522f2d2355646208866a36cd75c42a7140a5938eebc0ccc1"
+    },
+    {
+      "name": "SMM_run_45903481934.tar.gz",
+      "id": 812512885,
+      "size": 4646178,
+      "sha256": "49a6e7a320372a8dfce414b428e2c0b04c87fe78cf768ca27bf137337cd85dbb"
+    },
+    {
+      "name": "SMM_run_45904183278.tar.gz",
+      "id": 812512883,
+      "size": 6972540,
+      "sha256": "a0606b42dda3a6128503e6d236d2ef6c00eb4159fdc675d4f8c3d5b134d35e47"
+    },
+    {
+      "name": "SMM_run_45911020508.tar.gz",
+      "id": 812512886,
+      "size": 3367164,
+      "sha256": "7fec17dc46d75ace8cfd2aa82659ed2944cf9c2e10fb7609fff31cab5e99b105"
+    },
+    {
+      "name": "SMM_run_45972588944.tar.gz",
+      "id": 812512905,
+      "size": 17299520,
+      "sha256": "d37f3590f9d61723718047e99c3bb46a8ec624d8b0315efd51fd5a0fb2426dbd"
+    },
+    {
+      "name": "SMM_run_46037902298.tar.gz",
+      "id": 812512911,
+      "size": 4442757,
+      "sha256": "9e8afcba3a7bf89c89ef0a2a84ec6944fb1fe6e9c6ff8182dcd805b433e43b67"
+    },
+    {
+      "name": "SMM_run_46337901995.tar.gz",
+      "id": 812512916,
+      "size": 155820,
+      "sha256": "391375f2457ac144ddec0fd2f18caebe450c17ca364272f3d89dab9aa73fd14e"
+    },
+    {
+      "name": "SMM_run_46338369764.tar.gz",
+      "id": 812512921,
+      "size": 1262405,
+      "sha256": "c415a804831b9167ad91fa358c036e9f31aeac1d6c52e9f8355681eaf1e63128"
+    },
+    {
+      "name": "SMM_run_46342826627.tar.gz",
+      "id": 812512929,
+      "size": 4497261,
+      "sha256": "ddc5d6faefe1272010cb81a6ed893db4044c2db1512f949794b2556632d2f92e"
+    },
+    {
+      "name": "SOURCE_COMMIT.txt",
+      "id": 797307728,
+      "size": 41,
+      "sha256": "25fbd9f42a508d04111f89adb53635cd165844c8a9a55b93036ac6ef7905955a"
+    }
+  ]
+}

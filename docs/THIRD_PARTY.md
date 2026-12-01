@@ -1,0 +1,8 @@
+# Third-party materials and acknowledgments
+
+- **Electrodiffusive network model (EDNM):** independent source by Sætra and Mori, DOI [10.1371/journal.pcbi.1012114](https://doi.org/10.1371/journal.pcbi.1012114), repository [martejulie/electrodiffusive-network-model](https://github.com/martejulie/electrodiffusive-network-model) at commit 826c211c70d9027a4acb02202ca91a60de79a15d. The archived driver uses the shipped CPython 3.10 AOT residual and Jacobian. Our adapters and patch recipes are separate. Consult the upstream repository's own terms and notices; the SMM MIT license does not relicense upstream code. The exact upstream binary is retrieved from that pinned source when performing a full replay.
+- **SMM-II age calibration:** Zhong et al., *Glia* (2023), DOI [10.1002/glia.24327](https://doi.org/10.1002/glia.24327), Table 3 B6:H21 and published aggregate group anchors. The attributed extraction and verification record are in [smm-ii/v0.18](../smm-ii/v0.18). The source workbook is not redistributed.
+- **Published physiological constraints:** see the original baseline manuscript and numerical record references for Ma et al., Kiyoshi et al., Breithausen et al. and related sources. Independent anatomical observations and model-derived outputs are not interchangeable.
+- **Historical human EEG:** the earlier public de-identified Dortmund Vital Study analysis retains its original source attribution and methodological caveats in historical documentation. No new participant data are released here.
+
+Please cite original sources and respect their terms. Any older historical note should be read in its original version context, not as the present manuscript's availability or ethics declaration.

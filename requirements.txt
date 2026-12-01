@@ -1,9 +1,6 @@
-numpy
-scipy
-pandas
-matplotlib
-seaborn
-tqdm
-pytest
-h5py
-pyyaml
+# Reference environment for the offline audit and figures (Python 3.13).
+# Full EDNM and historical workflows use their own pinned environments.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+PyYAML==6.0.2
