@@ -13,7 +13,7 @@ python scripts/test_theory.py
 
 The audit checks archive byte hashes, ZIP integrity, exact sampling and units, the 56 initial fitted-response pairs, 96 fixed-total-weight sweep scores, 28 gradient-only continuation pairs and 28 final fitted-response pairs. It verifies all four final Hessian spectra, independent trajectory-gradient and directional-curvature records, interior-bound distances and acceptance gates. It retains the distinction between historical failed gradient gates and the final passed gates. The original fixed-control scores are retained; their raw response arrays were not saved in the initial fitting ZIPs. Conservation diagnostics are reported from the archive, not newly recalculated from full ionic inventories.
 
-Run `python scripts/verify_smm_i.py --output work/verification` to regenerate the CSV tables, compact JSON and figures into a scratch directory. The script compares numeric quantities using explicit tolerances; figure raster bytes can differ by platform or font.
+Run `python scripts/verify_smm_i.py --output work/verification --figures work/verification/figures` to regenerate the CSV tables, compact JSON and figures into a scratch directory. The script compares numeric quantities using explicit tolerances; figure raster bytes can differ by platform or font.
 
 ## Level 2 — replay the final SMM-I EDNM fits
 
