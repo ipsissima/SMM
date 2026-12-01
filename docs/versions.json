@@ -1,0 +1,30 @@
+{
+  "release": "2026.12.1-rc.1",
+  "status": "research software release candidate; manuscript and dataset DOI pending",
+  "refs": {
+    "legacy": "04b31d58e68a273e97046faa26515a07b8c87a5e",
+    "baseline": "74a6ebbc1cddce9774335d40cdf21cd644f91b18",
+    "coverage": "9a125385cbcb02f8b0d340b3b3e936f3d131b1b9",
+    "stationarity": "df68b44c3f4c73f92058dd33203e587f37a7c251",
+    "tangent": "0790a96bf5a876d500de0d47af669c1d06159a0a",
+    "smmii": "ca9b0417af5a19bed6b010b8dda3d6b4c9779028",
+    "v018": "6e01a8c26c0b11ff17c07e9b3427c573861cbc69"
+  },
+  "upstream_ednm": {
+    "repository": "https://github.com/martejulie/electrodiffusive-network-model",
+    "commit": "826c211c70d9027a4acb02202ca91a60de79a15d"
+  },
+  "runs": {
+    "coverage": 45972588944,
+    "stationarity": 46037902298,
+    "tangent": 46342826627,
+    "archive_staging": 46414660934
+  },
+  "bulk_archive": {
+    "release_id": 459804133,
+    "tag": "smm-data-staging-45880525262",
+    "status": "draft, not public DOI",
+    "asset_count": 38,
+    "bytes": 1463801977
+  }
+}

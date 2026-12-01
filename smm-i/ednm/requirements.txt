@@ -1,0 +1,5 @@
+# Python 3.10, Linux x86_64; upstream AOT extension ABI.
+numpy==1.26.4
+scipy==1.12.0
+numba==0.59.1
+llvmlite==0.42.0

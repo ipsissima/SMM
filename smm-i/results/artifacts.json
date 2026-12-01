@@ -1,0 +1,150 @@
+{
+  "repository": "ipsissima/SMM",
+  "artifact_count": 24,
+  "artifacts": [
+    {
+      "id": 15185542680,
+      "sha256": "cfd89bc5803db6d75ceb4df5391c4c45470713698757728edcaf5f4232145964",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15185688415,
+      "sha256": "c3a8276fed38b69ca7b6e6bbe3ac5f1abf3041d8c1f16a282e3147c2209d5bb6",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15185812801,
+      "sha256": "747b3c27ddb3ba66f421f8293b089119746704bc24c2d8512c28396b644eb866",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15185902116,
+      "sha256": "a32a9bb1561cb07968d88f408417c3564cc48abc578dca3d343373119b4d50a4",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15185947895,
+      "sha256": "048f1ba1b20dcb39050f9512310445574ee605294e4c1b5eb88a5dac1e4c8508",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15186076323,
+      "sha256": "97902fec82463b0aa7a29f3540c61856abb10334133e1d1ec8a188a880106af9",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15186256009,
+      "sha256": "9bbf22946695e2abeb07b839f4776b17ec8be819da365c73a05a0d920c66bf92",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15186305617,
+      "sha256": "be4ac8540ac50acdaba0793d2ba3aac9bf8c13ba5a7717f66be956cfd6955dbd",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15196440049,
+      "sha256": "b22281a15525ca78d2ef7fe98917c48b548b7d442fba8e5a7eddcb063e11d151",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15198266621,
+      "sha256": "b57af72873f1e7f72fba6c99d91ce5d72228f22421db11b1bb7ec7edb471cebf",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15199060008,
+      "sha256": "79f39227f55a00a4d96a6c727c0ef87cfac72df32f6f09a94bde160073b5ee6a",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15200707899,
+      "sha256": "f154519bd9e1b0fa86981066a9d57deb5de4b757f0eebc7e505df483ef6a039a",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15202612399,
+      "sha256": "751ce97e8d1a335c2ae53e24ae2cc709b9b192b9e7784698c5402b07bb7d475f",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15202803132,
+      "sha256": "fd483838dbc554bdde62d9cafe8d859c58527c08220f90f507d3c05db9450349",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15203748853,
+      "sha256": "46ab1710d06945df52eff9ca3fb3ac413e57ba38b5c5776d93f32a3ca9f60c83",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15203832567,
+      "sha256": "c058b4dcbcb623b757805bc837b9a193e0d71a1da0de5e107e7e18c86bc45f56",
+      "run": 45972588944,
+      "stage": "coverage"
+    },
+    {
+      "id": 15232023666,
+      "sha256": "7497fe596c3049b1abf4b815b0983aa2dade836231c2550f2f77256031ed2e9d",
+      "run": 46037902298,
+      "stage": "stationarity"
+    },
+    {
+      "id": 15233571240,
+      "sha256": "3fd74956ff381715f6a2941111870df96d009b63ad4b62865c4f1a3636a53a89",
+      "run": 46037902298,
+      "stage": "stationarity"
+    },
+    {
+      "id": 15233686467,
+      "sha256": "b8bf20b5e00f1491db88e0482b7a082452c437b4b73ba6b6e26b8de0b7326d43",
+      "run": 46037902298,
+      "stage": "stationarity"
+    },
+    {
+      "id": 15235623499,
+      "sha256": "c22e3d110b03215216420d619145195245ea13676bc61051db7cc66580f61d0f",
+      "run": 46037902298,
+      "stage": "stationarity"
+    },
+    {
+      "id": 15343809574,
+      "sha256": "12b747c4a9b99a15a0160a317ac40c10a7f4b0c79a5df8261797f694351553a4",
+      "run": 46342826627,
+      "stage": "tangent"
+    },
+    {
+      "id": 15346148648,
+      "sha256": "ad40608a7dd5715459d82b60c3c7f3b907393c66d08bacd8cfc10a96d0ce642c",
+      "run": 46342826627,
+      "stage": "tangent"
+    },
+    {
+      "id": 15346355115,
+      "sha256": "30d85a0630b942c0765d93c0b9cc24997df19b6ab17de7c58e7bcc17285c7ce4",
+      "run": 46342826627,
+      "stage": "tangent"
+    },
+    {
+      "id": 15347989304,
+      "sha256": "724f1f02220ceec1bc9ca90fcb356b463ea5bc08a02574859b519226f412391f",
+      "run": 46342826627,
+      "stage": "tangent"
+    }
+  ]
+}

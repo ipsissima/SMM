@@ -1,10 +1,19 @@
 cff-version: 1.2.0
-message: "If you use this research software or manuscript, please cite the corresponding version and commit."
-title: "The Syncytial Mesh Model: Identifying Independent Astroglial Transport Geometry in Neuronal–Ionic Dynamics"
+message: "If you use this software, cite the release and exact Git commit. Cite the relevant SMM-I or SMM-II manuscript separately when a verified bibliographic record is available."
+title: "Syncytial Mesh Model: research software and reproducibility companion"
 authors:
   - family-names: "Ballús Santacana"
     given-names: "Andreu"
     affiliation: "Universitat Autònoma de Barcelona"
 type: software
+version: "2026.12.1-rc.1"
+date-released: "2026-12-01"
 repository-code: "https://github.com/ipsissima/SMM"
 license: MIT
+keywords:
+  - astroglia
+  - electrodiffusion
+  - potassium buffering
+  - graph Laplacians
+  - identifiability
+  - computational neuroscience

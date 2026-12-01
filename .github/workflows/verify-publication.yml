@@ -1,0 +1,35 @@
+name: Verify publication companion
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify archived data, all numerical gates and mathematical identities
+        run: |
+          python scripts/check_derived.py
+          python scripts/verify_smm_ii_compact.py
+          python scripts/test_theory.py
+          python scripts/verify_structure.py --verify-pinned-git
+          python -m compileall -q scripts smm-i/ednm smm-ii/v0.18
+      - name: Check that the verification did not change tracked files
+        run: git diff --exit-code

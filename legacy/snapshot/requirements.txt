@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+tqdm
+pytest
+h5py
+pyyaml
