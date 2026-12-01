@@ -14,6 +14,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deposit:
+    # GitHub hides draft releases from read-only integration tokens.
+    # This job needs repository contents write permission solely to read
+    # the private staged assets. No release mutation is performed.
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
