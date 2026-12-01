@@ -2,7 +2,11 @@
 
 The software release [v2026.12.1-rc.1](https://github.com/ipsissima/SMM/releases/tag/v2026.12.1-rc.1) is pinned to commit 83db1ffc44e5be98ebfa66ac4b9bc19efc382f6b. The raw numerical archive comprises 38 original assets, 1,463,801,977 bytes, already checksum-staged. The new workflow adds a selected SMM-I source export, dataset guide and two checksum/manifest files, for 42 total files. The separate author-review manuscript is not uploaded; SMM-II and historical EEG source trees are excluded from the new export. Existing archival source snapshots are labelled.
 
-## One-time secure setup
+## Published dataset
+
+**Version 1.0 is published:** [10.5281/zenodo.24729584](https://doi.org/10.5281/zenodo.24729584). The author published the draft on 1 December 2026 after selecting public visibility and the data/software licenses. [Upload run 46732797473](https://github.com/ipsissima/SMM/actions/runs/46732797473) verified all 42 files; [public verification run 46736038168](https://github.com/ipsissima/SMM/actions/runs/46736038168) confirmed the full public inventory, sizes, checksums, open access and DataCite DOI state `findable`. No new deposit is needed. The following instructions document the historical preparation procedure; do not rerun it against the published record.
+
+## One-time secure setup (archival procedure)
 
 1. Sign in at [Zenodo Applications](https://zenodo.org/account/settings/applications/) and create a personal access token with **deposit:write** only. The draft uploader does not need deposit:actions.
 2. In [SMM GitHub Actions secrets](https://github.com/ipsissima/SMM/settings/secrets/actions), create a repository secret named **ZENODO_TOKEN**, pasting the token there. Never paste the token into chat, issues, code, or workflow input fields.
@@ -20,7 +24,7 @@ After successful verification remove the GitHub secret and revoke the temporary 
 
 ## Status
 
-Prepared automation; no draft exists until authenticated execution succeeds. The existing software release tag and source commit are unchanged. The bulk GitHub draft remains staged. The current final manuscript stays separate and will receive the verified version DOI before submission.
+Published and publicly verified. The original software release tag and pinned source commit are unchanged. The bulk GitHub draft remains staged for preservation. The current final manuscript stays separate and should cite the registered version DOI. The temporary Zenodo credential is no longer needed. The public verification workflow uses no secrets.
 
 Official API: https://developers.zenodo.org/
 Official deposit guidance: https://help.zenodo.org/docs/deposit/
