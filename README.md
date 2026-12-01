@@ -46,9 +46,9 @@ The check reads the retained original ZIPs, recomputes response discrepancies an
 
 ## Publication and citation status
 
-- SMM-I: final scientific revision dated 30 November 2026; prepared for eLife, not represented here as accepted or published. The author-review manuscript remains separate from this source release until author approval and the version-specific data DOI.
+- SMM-I: final scientific revision dated 30 November 2026; prepared for eLife, not represented here as accepted or published. The author-review manuscript remains separate from this source release; the registered version-specific data DOI is now available for the final submission.
 - SMM-II: separate manuscript and numerical program, with an explicit inventory of the currently retained v0.18 materials and missing original graph-level outputs.
-- The full SMM-I archive is staged for permanent deposition. No Zenodo DOI has yet been verified. See [data availability and rights](docs/DATA.md).
+- The full SMM-I computational data and reproducibility archive is published as [Zenodo dataset v1.0, DOI 10.5281/zenodo.24729584](https://doi.org/10.5281/zenodo.24729584) (42 files; 1,490,142,088 bytes). The public inventory and DataCite registration were verified on 1 December 2026. See [data availability and rights](docs/DATA.md).
 
 Cite the software release and its exact Git commit via [CITATION.cff](CITATION.cff). The conceptual lineage includes [Ballús Santacana (2026), *Glial syncytial control fields and the low-frequency resonome of the human brain*](https://doi.org/10.3389/fnhum.2026.1896291). This release does not confer journal publication status. The independent EDNM source is credited in [third-party notices](docs/THIRD_PARTY.md).
 
